@@ -57,7 +57,7 @@
 
   async function init() {
     try {
-      await loadScript('https://cubism.live2d.com/sdk-web/core/06/live2dcubismcore.min.js');
+      await loadScript('live2d/live2dcubismcore.min.js');
       await loadScript('https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/pixi.min.js');
       await loadScript('https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js');
 
