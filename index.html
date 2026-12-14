@@ -30,7 +30,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(230,244,240,.82), rgba(230,244,240,.82)),
+        var(--page-bg, none);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       font-family: 'Noto Sans TC', sans-serif;
       font-weight: 300;
