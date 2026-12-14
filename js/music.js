@@ -78,4 +78,15 @@
     btn.textContent = muted ? '🔇' : '🔊';
     btn.classList.toggle('paused', muted);
   });
+
+  window.codaAudio = {
+    get muted() { return muted; },
+    toggle: function() {
+      if (!started) { startOnce(); return; }
+      muted = !muted;
+      audio.muted = muted;
+      btn.textContent = muted ? '🔇' : '🔊';
+      btn.classList.toggle('paused', muted);
+    }
+  };
 })();
