@@ -1,0 +1,25 @@
+{
+    "Type": "Live2D Expression",
+    "Parameters": [
+        {
+            "Id": "ParamEyeLOpen",
+            "Value": -1.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "ParamEyeLSmile",
+            "Value": 0.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "Param52",
+            "Value": -1.0,
+            "Blend": "Add"
+        },
+        {
+            "Id": "Param64",
+            "Value": 1.0,
+            "Blend": "Add"
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "DLC學生服- 詩雨蔻達.moc3",
+		"Textures": [
+			"DLC學生服- 詩雨蔻達.2048/texture_00.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_01.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_02.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_03.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_04.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_05.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_06.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_07.png",
+			"DLC學生服- 詩雨蔻達.2048/texture_08.png"
+		],
+		"Physics": "DLC學生服- 詩雨蔻達.physics3.json",
+		"DisplayInfo": "DLC學生服- 詩雨蔻達.cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		},
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeROpen",
+				"ParamEyeLOpen"
+			]
+		}
+	]
+}
