@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
@@ -247,6 +247,123 @@
     .page-btn:hover { background: var(--bg3); border-color: var(--accent-dim); color: var(--text); }
     .page-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); font-weight: 600; }
     .page-btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
+
+    /* ── 直播生涯歌曲統計面板 ── */
+    #stats-panel { margin-top: .5rem; }
+
+    .ss-year-bar { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:1rem; }
+
+    .ss-year-btn {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      font-family: inherit;
+      font-size: .82rem;
+      color: var(--text-muted);
+      padding: .32rem .9rem;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .ss-year-btn.active, .ss-year-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ss-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem 1.4rem;
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-bottom: .9rem;
+    }
+    .ss-num { color: var(--accent); font-weight: 600; }
+
+    .ss-top3 {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      padding: .8rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .ss-top3-title { font-size:.75rem; color:var(--text-muted); letter-spacing:.08em; margin-bottom:.5rem; }
+    .ss-top3-item { display:flex; align-items:center; gap:.6rem; padding:.3rem 0; font-size:.88rem; }
+    .ss-medal { font-size:1rem; }
+    .ss-top3-name { flex:1; }
+    .ss-top3-cnt { color:var(--text-muted); font-size:.78rem; }
+
+    .ss-lang-bar { display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.8rem; }
+    .ss-lang-btn {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      font-family: inherit;
+      font-size: .78rem;
+      color: var(--text-muted);
+      padding: .28rem .75rem;
+      cursor: pointer;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .ss-lang-btn.active { font-weight:600; }
+
+    .ss-search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: .5rem;
+      padding: .4rem .8rem;
+      gap: .5rem;
+      margin-bottom: .5rem;
+    }
+    .ss-search-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: .85rem;
+      color: var(--text);
+    }
+    .ss-search-clear { background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:.9rem; padding:0; line-height:1; }
+
+    .ss-count { font-size:.75rem; color:var(--text-muted); min-height:1.1rem; margin-bottom:.4rem; }
+
+    .ss-table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:.6rem; }
+    .ss-table { width:100%; border-collapse:collapse; font-size:.84rem; }
+    .ss-table thead th {
+      background: var(--bg2);
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: .6rem .9rem;
+      text-align: left;
+      font-size: .75rem;
+      letter-spacing: .06em;
+      border-bottom: 1px solid var(--border);
+    }
+    .ss-table tbody tr:hover { background:var(--bg2); }
+    .ss-table td { padding:.55rem .9rem; border-bottom:1px solid var(--border); vertical-align:middle; }
+    .ss-table tbody tr:last-child td { border-bottom:none; }
+    .ss-no { color:var(--text-muted); font-size:.75rem; width:2.5rem; }
+    .ss-name { font-weight:500; }
+    .ss-lang-dot { display:inline-block; width:.55rem; height:.55rem; border-radius:50%; margin-right:.4rem; vertical-align:middle; }
+    .ss-cnt-badge { background:var(--bg3); border:1px solid var(--border); border-radius:2rem; padding:.08rem .45rem; font-size:.75rem; color:var(--text-muted); }
+
+    .ss-loading { text-align:center; padding:3rem 1rem; color:var(--text-muted); font-size:.88rem; }
+    .ss-spin {
+      display: inline-block;
+      width: 1.2rem; height: 1.2rem;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-right: .5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .ss-error { text-align:center; padding:3rem 1rem; color:var(--text-muted); font-size:.88rem; }
   </style>
 </head>
 <body style="--page-bg: url('/ShiuCoda/images/banners/music-banner.jpg')">
@@ -281,6 +398,7 @@
       <button class="tab-btn active" data-tab="original">🎼 原創曲</button>
       <button class="tab-btn" data-tab="cover">🎤 Cover</button>
       <button class="tab-btn" data-tab="live">🎙️ 翻唱</button>
+      <button class="tab-btn" data-tab="stats">📊 直播生涯歌曲統計</button>
     </div>
   </div>
 
@@ -307,6 +425,16 @@
       </div>
     </div>
 
+  </div>
+  <!-- 直播生涯歌曲統計面板 -->
+  <div id="stats-panel" style="display:none">
+    <div class="ss-year-bar" id="ss-year-bar">
+      <button class="ss-year-btn active" data-year="2026">2026年</button>
+      <button class="ss-year-btn" data-year="2025">2025年</button>
+      <button class="ss-year-btn" data-year="2024">2024年</button>
+      <button class="ss-year-btn" data-year="2023">2023年</button>
+    </div>
+    <div id="ss-root"></div>
   </div>
 </main>
 
@@ -555,11 +683,19 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    currentTab = btn.dataset.tab;
-    document.getElementById('music-search').value = '';
-    searchQuery = '';
-    currentPage = 1;
-    render();
+    const isStats = btn.dataset.tab === 'stats';
+    document.querySelector('.music-layout').style.display = isStats ? 'none' : '';
+    document.getElementById('music-search').style.display = isStats ? 'none' : '';
+    document.getElementById('stats-panel').style.display = isStats ? '' : 'none';
+    if (isStats) {
+      if (!ssLoaded) { ssLoaded = true; fetchStats(ssActiveYear); }
+    } else {
+      currentTab = btn.dataset.tab;
+      document.getElementById('music-search').value = '';
+      searchQuery = '';
+      currentPage = 1;
+      render();
+    }
   });
 });
 
@@ -570,6 +706,205 @@ document.getElementById('music-search').addEventListener('input', function() {
 });
 
 render();
+// ── 直播生涯歌曲統計 ──────────────────────────────────
+const SS_SPREADSHEET_ID = '1hC-VJ2lyGj_uBfgybDi4ycdmQlxera42o1rNtdFXdH0';
+const SS_GIDS = { '2026': '1765508669', '2025': '197402931', '2024': '1363418050', '2023': '695777376' };
+const SS_LANG_COLORS = { '中文':'#e53935','英文':'#1e88e5','日文':'#8e24aa','自創曲':'#fb8c00','台語':'#43a047','V朋朋':'#00acc1','V朋朋唱歌':'#00acc1','其它語系':'#607d8b' };
+let ssActiveYear = '2026';
+let ssLoaded = false;
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else field += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { row.push(field.trim()); field = ''; }
+      else if (c === '\n') { row.push(field.trim()); rows.push(row); row = []; field = ''; }
+      else if (c !== '\r') field += c;
+    }
+  }
+  if (field || row.length) { row.push(field.trim()); rows.push(row); }
+  return rows;
+}
+
+function parseStats(rows) {
+  const stats = { date: '', total: 0, unique: 0, top3: [], songs: {}, langOrder: [] };
+  stats.date   = rows[0]?.[1] || '';
+  stats.total  = parseInt(rows[1]?.[1]) || 0;
+  stats.unique = parseInt(rows[2]?.[1]) || 0;
+  for (let i = 3; i <= 5; i++) {
+    const name = rows[i]?.[1];
+    const cnt  = parseInt(rows[i]?.[3]);
+    if (name && name.trim()) stats.top3.push({ name: name.trim(), count: cnt || 1 });
+  }
+  const knownLangs = new Set(['中文','英文','日文','自創曲','台語','V朋朋','V朋朋唱歌','其它語系','韓文']);
+  let headerRow = null, tableStart = -1;
+  for (let i = 0; i < rows.length; i++) {
+    if (knownLangs.has(rows[i]?.[0])) { headerRow = rows[i]; tableStart = i + 1; break; }
+  }
+  if (!headerRow) return stats;
+  const langCols = [];
+  for (let c = 0; c < headerRow.length - 1; c += 2) {
+    const lang = headerRow[c];
+    if (lang && lang.trim()) {
+      langCols.push({ lang: lang.trim(), nc: c, cc: c + 1 });
+      stats.songs[lang.trim()] = [];
+      stats.langOrder.push(lang.trim());
+    }
+  }
+  for (let i = tableStart; i < rows.length; i++) {
+    const row = rows[i];
+    if (!row || row.every(c => !c)) continue;
+    langCols.forEach(({ lang, nc, cc }) => {
+      const name = row[nc];
+      const cnt  = parseInt(row[cc]) || 1;
+      if (name && name.trim()) stats.songs[lang].push({ name: name.trim(), count: cnt });
+    });
+  }
+  if (stats.top3.length === 0) {
+    const allFlat = Object.values(stats.songs).flat().sort((a, b) => b.count - a.count);
+    stats.top3 = allFlat.slice(0, 3);
+  }
+  return stats;
+}
+
+function renderStats(stats) {
+  const root = document.getElementById('ss-root');
+  if (!root) return;
+  const validLangs = stats.langOrder.filter(l => (stats.songs[l] || []).length > 0);
+  const langCounts = {};
+  validLangs.forEach(l => langCounts[l] = stats.songs[l].length);
+  const allSongs = [];
+  validLangs.forEach(l => (stats.songs[l] || []).forEach(s => allSongs.push({...s, lang: l})));
+  allSongs.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh'));
+
+  root.innerHTML = `
+    <div class="ss-summary">
+      <span>統計截至 ${stats.date}</span>
+      <span class="ss-num">總共唱了 ${stats.total} 首</span>
+      <span class="ss-num">不重複 ${stats.unique} 首</span>
+    </div>
+    ${stats.top3.length ? `
+    <div class="ss-top3">
+      <div class="ss-top3-title">🏆 演唱最多次</div>
+      ${stats.top3.map((s,i) => `
+        <div class="ss-top3-item">
+          <span class="ss-medal">${['🥇','🥈','🥉'][i]}</span>
+          <span class="ss-top3-name">${s.name}</span>
+          <span class="ss-top3-cnt">x${s.count}</span>
+        </div>`).join('')}
+    </div>` : ''}
+    <div class="ss-lang-bar" id="ss-lang-bar">
+      ${validLangs.map((l,i) => {
+        const col = SS_LANG_COLORS[l] || '#888';
+        const activeStyle = i===0 ? `background:${col}22;border-color:${col};color:${col};` : '';
+        return `<button class="ss-lang-btn${i===0?' active':''}" data-lang="${l}" style="${activeStyle}">${l} (${langCounts[l]})</button>`;
+      }).join('')}
+    </div>
+    <div class="ss-search-wrap">
+      <span>🔍</span>
+      <input class="ss-search-input" id="ss-search" type="text" placeholder="搜尋歌名…" autocomplete="off">
+      <button class="ss-search-clear" id="ss-clear" style="display:none">✕</button>
+    </div>
+    <div class="ss-count" id="ss-count"></div>
+    <div class="ss-table-wrap">
+      <table class="ss-table">
+        <thead><tr><th>#</th><th>歌名</th><th>語系</th><th>次數</th></tr></thead>
+        <tbody id="ss-tbody"></tbody>
+      </table>
+    </div>`;
+
+  let activeLang = validLangs[0] || '', searchQ = '';
+
+  function updateTable() {
+    const filtered = allSongs.filter(s =>
+      s.lang === activeLang &&
+      (!searchQ || s.name.toLowerCase().includes(searchQ.toLowerCase()))
+    );
+    document.getElementById('ss-tbody').innerHTML = filtered.map((s, i) => `
+      <tr>
+        <td class="ss-no">${i + 1}</td>
+        <td class="ss-name">${s.name}</td>
+        <td><span class="ss-lang-dot" style="background:${SS_LANG_COLORS[s.lang]||'#888'}"></span>${s.lang}</td>
+        <td>${s.count > 1 ? `<span class="ss-cnt-badge">x${s.count}</span>` : '1'}</td>
+      </tr>`).join('');
+    const cntEl = document.getElementById('ss-count');
+    cntEl.textContent = searchQ ? `找到 ${filtered.length} / ${allSongs.filter(s=>s.lang===activeLang).length} 首` : '';
+  }
+  updateTable();
+
+  document.getElementById('ss-lang-bar').addEventListener('click', e => {
+    const btn = e.target.closest('.ss-lang-btn[data-lang]');
+    if (!btn) return;
+    document.querySelectorAll('#ss-lang-bar .ss-lang-btn').forEach(b => {
+      b.classList.remove('active');
+      b.style.background = '';
+      b.style.borderColor = '';
+      b.style.color = '';
+    });
+    btn.classList.add('active');
+    const col = SS_LANG_COLORS[btn.dataset.lang] || '#888';
+    btn.style.background = col + '22';
+    btn.style.borderColor = col;
+    btn.style.color = col;
+    activeLang = btn.dataset.lang;
+    updateTable();
+  });
+
+  const inp = document.getElementById('ss-search');
+  const clr = document.getElementById('ss-clear');
+  inp.addEventListener('input', () => {
+    searchQ = inp.value;
+    clr.style.display = searchQ ? 'flex' : 'none';
+    updateTable();
+  });
+  clr.addEventListener('click', () => {
+    inp.value = ''; searchQ = '';
+    clr.style.display = 'none';
+    updateTable();
+  });
+}
+
+async function fetchStats(year) {
+  const root = document.getElementById('ss-root');
+  if (!root) return;
+  root.innerHTML = '<div class="ss-loading"><span class="ss-spin"></span> 載入中…</div>';
+  const cacheKey = 'shiucoda_songstats_' + year;
+  try {
+    const c = sessionStorage.getItem(cacheKey);
+    if (c) {
+      const { data, time } = JSON.parse(c);
+      if (Date.now() - time < 30 * 60 * 1000) { renderStats(data); return; }
+    }
+  } catch(e) {}
+  const gid = SS_GIDS[year];
+  const url = 'https://docs.google.com/spreadsheets/d/' + SS_SPREADSHEET_ID + '/pub?gid=' + gid + '&single=true&output=csv';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const stats = parseStats(parseCSV(text));
+    try { sessionStorage.setItem(cacheKey, JSON.stringify({ data: stats, time: Date.now() })); } catch(e) {}
+    renderStats(stats);
+  } catch(e) {
+    if (root) root.innerHTML = '<div class="ss-error">資料載入失敗，請稍後再試。</div>';
+  }
+}
+
+document.getElementById('ss-year-bar').addEventListener('click', e => {
+  const btn = e.target.closest('.ss-year-btn[data-year]');
+  if (!btn) return;
+  document.querySelectorAll('#ss-year-bar .ss-year-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ssActiveYear = btn.dataset.year;
+  fetchStats(ssActiveYear);
+});
 </script>
 <script src="js/mascot.js"></script>
 </body>
