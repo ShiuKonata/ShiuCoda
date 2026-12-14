@@ -18,8 +18,8 @@
     }
     #l2d-icon {
       position: fixed;
-      bottom: ${H + 2}px;
-      left: 12px;
+      bottom: 8px;
+      left: 8px;
       font-size: 1.1rem;
       z-index: 8991;
       pointer-events: none;
