@@ -820,22 +820,51 @@ function renderStats(stats) {
       </table>
     </div>`;
 
-  let activeLang = validLangs[0] || '', searchQ = '';
+  let activeLang = validLangs[0] || '', searchQ = '', ssCurPage = 1;
+  const SS_PAGE_SIZE = 10;
+
+  function renderSsPagination(total) {
+    let pg = document.getElementById('ss-pagination');
+    if (!pg) {
+      pg = document.createElement('div');
+      pg.id = 'ss-pagination';
+      pg.className = 'pagination';
+      document.querySelector('.ss-table-wrap').after(pg);
+    }
+    if (total <= 1) { pg.innerHTML = ''; return; }
+    let html = `<button class="page-btn" ${ssCurPage===1?'disabled':''} data-sspage="${ssCurPage-1}">&#8249;</button>`;
+    for (let p = 1; p <= total; p++) {
+      html += `<button class="page-btn${p===ssCurPage?' active':''}" data-sspage="${p}">${p}</button>`;
+    }
+    html += `<button class="page-btn" ${ssCurPage===total?'disabled':''} data-sspage="${ssCurPage+1}">&#8250;</button>`;
+    pg.innerHTML = html;
+    pg.querySelectorAll('.page-btn[data-sspage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ssCurPage = parseInt(btn.dataset.sspage);
+        updateTable();
+      });
+    });
+  }
 
   function updateTable() {
     const filtered = allSongs.filter(s =>
       s.lang === activeLang &&
       (!searchQ || s.name.toLowerCase().includes(searchQ.toLowerCase()))
     );
-    document.getElementById('ss-tbody').innerHTML = filtered.map((s, i) => `
+    const totalPages = Math.ceil(filtered.length / SS_PAGE_SIZE) || 1;
+    if (ssCurPage > totalPages) ssCurPage = totalPages;
+    const pageItems = filtered.slice((ssCurPage - 1) * SS_PAGE_SIZE, ssCurPage * SS_PAGE_SIZE);
+    const offset = (ssCurPage - 1) * SS_PAGE_SIZE;
+    document.getElementById('ss-tbody').innerHTML = pageItems.map((s, i) => `
       <tr>
-        <td class="ss-no">${i + 1}</td>
+        <td class="ss-no">${offset + i + 1}</td>
         <td class="ss-name">${s.name}</td>
         <td><span class="ss-lang-dot" style="background:${SS_LANG_COLORS[s.lang]||'#888'}"></span>${s.lang}</td>
         <td>${s.count > 1 ? `<span class="ss-cnt-badge">x${s.count}</span>` : '1'}</td>
       </tr>`).join('');
     const cntEl = document.getElementById('ss-count');
     cntEl.textContent = searchQ ? `找到 ${filtered.length} / ${allSongs.filter(s=>s.lang===activeLang).length} 首` : '';
+    renderSsPagination(totalPages);
   }
   updateTable();
 
@@ -854,6 +883,7 @@ function renderStats(stats) {
     btn.style.borderColor = col;
     btn.style.color = col;
     activeLang = btn.dataset.lang;
+    ssCurPage = 1;
     updateTable();
   });
 
@@ -862,11 +892,13 @@ function renderStats(stats) {
   inp.addEventListener('input', () => {
     searchQ = inp.value;
     clr.style.display = searchQ ? 'flex' : 'none';
+    ssCurPage = 1;
     updateTable();
   });
   clr.addEventListener('click', () => {
     inp.value = ''; searchQ = '';
     clr.style.display = 'none';
+    ssCurPage = 1;
     updateTable();
   });
 }
