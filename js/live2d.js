@@ -91,6 +91,8 @@
         } catch (_) {}
       });
 
+      wrap.addEventListener('contextmenu', e => e.preventDefault());
+
       wrap.addEventListener('click', e => {
         e.stopPropagation();
         if (window.codaAudio) {
