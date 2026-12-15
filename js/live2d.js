@@ -2,7 +2,7 @@
 (function () {
   if (!document.body.dataset.audio) return;
 
-  const MODEL = 'live2d/atong/DLC\u5b78\u751f\u670d-\u0020\u8a69\u96e8\u853b\u9054.model3.json';
+  const MODEL = 'https://shiucoda-assets.hirerikagami.workers.dev/live2d/atong/DLC\u5b78\u751f\u670d-\u0020\u8a69\u96e8\u853b\u9054.model3.json';
   const W = 160, H = 250;
 
   const style = document.createElement('style');
