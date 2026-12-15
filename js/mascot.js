@@ -394,7 +394,7 @@
         <button class="coda-menu-btn" id="coda-btn-drink">💧 喝水</button>
       </div>
       <div id="coda-mascot-gif">
-        <img src="images/mascot/coda_fortune.gif" draggable="false" oncontextmenu="return false" alt="蔻達">
+        <img src="https://shiucoda-assets.hirerikagami.workers.dev/mascot/coda_fortune.gif" draggable="false" oncontextmenu="return false" alt="蔻達">
         <div class="coda-cover" oncontextmenu="return false"></div>
       </div>
     </div>
