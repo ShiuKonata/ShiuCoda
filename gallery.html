@@ -18,10 +18,27 @@
   <style>
     /* ── 分類 Tabs ── */
     body {
-      background-size: cover, contain;
-      background-repeat: no-repeat;
+      background-image: none;
     }
-
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    body::before {
+      z-index: -2;
+      background: var(--page-bg) center / cover no-repeat;
+      filter: blur(24px);
+      transform: scale(1.1);
+    }
+    body::after {
+      z-index: -1;
+      background:
+        linear-gradient(rgba(230,244,240,.82), rgba(230,244,240,.82)),
+        var(--page-bg) center / contain no-repeat;
+    }
     .gallery-tabs {
       display: flex;
       gap: .5rem;
