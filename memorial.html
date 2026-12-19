@@ -40,6 +40,24 @@
     @keyframes twinkle { 0%{opacity:0} 50%{opacity:var(--mo,.2)} 100%{opacity:.04} }
     header, main, footer { position:relative; z-index:1; }
 
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,12,6,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .8rem 2rem;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .nav-logo { font-size: .95rem; font-weight: 500; color: var(--accent); letter-spacing: .1em; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: .85rem; letter-spacing: .05em; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .site-header { text-align:center; padding:2.5rem 1rem 1.4rem; border-bottom:1px solid var(--border); background:rgba(9,12,6,0.45); backdrop-filter:blur(6px); }
     .days-label { font-size:.78rem; color:var(--text-muted); letter-spacing:.18em; }
     .countdown-row { display:flex; align-items:flex-end; justify-content:center; gap:.6rem; margin:.3rem 0; flex-wrap:wrap; }
@@ -350,6 +368,21 @@
     <button class="modal-close" onclick="closeModal()">關閉</button>
   </div>
 </div>
+
+<nav>
+  <a class="nav-logo" href="index.html">💧 ShiuCoda</a>
+  <ul class="nav-links">
+    <li><a href="index.html">關於 Coda</a></li>
+    <li><a href="timeline.html">人生足跡</a></li>
+    <li><a href="music.html">歌曲作品</a></li>
+    <li><a href="videos.html">精選影片</a></li>
+    <li><a href="gallery.html">回憶牆</a></li>
+    <li><a href="postcards.html">明信片牆</a></li>
+    <li><a href="artwork.html">Coda 的畫廊</a></li>
+    <li><a href="fortune.html">詩雨國抽籤</a></li>
+    <li><a href="memorial.html" class="active">追思紀念</a></li>
+  </ul>
+</nav>
 
 <header class="site-header">
   <div>
