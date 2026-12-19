@@ -86,6 +86,61 @@
         linear-gradient(rgba(230,244,240,.82), rgba(230,244,240,.82)),
         var(--page-bg) center / contain no-repeat;
     }
+
+    .vid-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .vid-years { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .vid-tab, .vid-year {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      font-family: inherit;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .vid-tab { padding: .4rem 1.2rem; font-size: .88rem; }
+    .vid-year { padding: .25rem .9rem; font-size: .8rem; }
+    .vid-tab.active, .vid-year.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .vid-tab:hover:not(.active), .vid-year:hover:not(.active) { background: var(--bg3); color: var(--text); }
+
+    .videos-grid.shorts { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+    .videos-grid.shorts .video-thumb { aspect-ratio: 9/16; object-fit: cover; }
+
+    .vid-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(0,0,0,.78);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .vid-modal.open { display: flex; }
+    .vid-modal-inner {
+      position: relative;
+      width: min(960px, 100%);
+      background: var(--bg2);
+      border-radius: .8rem;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+    .vid-modal-inner.short { width: min(440px, 100%); }
+    .vid-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: .5rem; overflow: hidden; }
+    .vid-modal-inner.short .vid-frame {
+      --h: min(68vh, 640px);
+      height: var(--h);
+      width: calc(var(--h) * 9 / 16);
+      aspect-ratio: auto;
+      margin: 0 auto;
+    }
+    .vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vid-modal-title { margin-top: .7rem; font-size: .9rem; font-weight: 500; line-height: 1.4; }
+    .vid-modal-link { display: inline-block; margin-top: .4rem; font-size: .78rem; color: var(--accent); }
+    .vid-modal-close {
+      position: absolute; top: .3rem; right: .5rem;
+      background: none; border: none; font-size: 1.1rem; color: var(--text-muted); cursor: pointer;
+    }
   </style>
 </head>
 <body style="--page-bg: url('https://shiucoda-assets.hirerikagami.workers.dev/banners/videos-banner.gif')">
@@ -110,25 +165,27 @@
 </div>
 
 <main>
-  <!-- 影片從這裡新增 -->
-  <!-- 範例：
-  <div class="videos-grid">
-    <a class="video-card" href="https://www.youtube.com/watch?v=影片ID" target="_blank">
-      <img class="video-thumb" src="https://i.ytimg.com/vi/影片ID/mqdefault.jpg" alt="">
-      <div class="video-info">
-        <div class="video-title">影片標題</div>
-        <div class="video-date">2024.01.01</div>
-      </div>
-    </a>
+  <div class="vid-tabs" id="vidTabs">
+    <button class="vid-tab active" data-cat="shorts">官方精華短片</button>
+    <button class="vid-tab" data-cat="official">官方精華影片</button>
+    <button class="vid-tab" data-cat="unofficial">非官方精華影片</button>
   </div>
-  -->
-
-  <div class="placeholder-block">
+  <div class="vid-years" id="vidYears"></div>
+  <div class="videos-grid" id="vidGrid"></div>
+  <div class="placeholder-block" id="vidStatus" style="display:none">
     <span class="icon">🎥</span>
-    精選影片待填入<br>
-    <span style="font-size:.78rem">手動挑選蔻達的精彩影片後放入</span>
+    <span id="vidStatusText"></span>
   </div>
 </main>
+
+<div class="vid-modal" id="vidModal">
+  <div class="vid-modal-inner" id="vidModalInner">
+    <button class="vid-modal-close" id="vidClose" aria-label="關閉">✕</button>
+    <div class="vid-frame"><iframe id="vidIframe" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="vid-modal-title" id="vidTitle"></div>
+    <a class="vid-modal-link" id="vidYt" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+  </div>
+</div>
 
 <footer>
   <div>詩雨蔻達 ShiuCoda · 預見娛樂 一期生</div>
@@ -136,5 +193,180 @@
 </footer>
 
 <script src="js/mascot.js"></script>
+<script>
+(function () {
+  var API_KEY = 'AIzaSyBsmWLwQLY-8wszHDufVCZaGZ0RKkRjPlM';
+  var SHORTS_PLAYLIST = 'UUSHuPHlMEd0cR-tvAYPjGWVwQ';
+
+  /* 手動影片清單：date 格式 YYYY.MM.DD，url 為 YouTube 影片網址 */
+  var OFFICIAL_VIDEOS = [
+    // { date: '2024.01.01', title: '影片名稱', url: 'https://youtu.be/影片ID' },
+  ];
+  var UNOFFICIAL_VIDEOS = [
+    // { date: '2024.01.01', title: '影片名稱', url: 'https://youtu.be/影片ID' },
+  ];
+
+  var tabsEl = document.getElementById('vidTabs');
+  var yearsEl = document.getElementById('vidYears');
+  var gridEl = document.getElementById('vidGrid');
+  var statusEl = document.getElementById('vidStatus');
+  var statusTextEl = document.getElementById('vidStatusText');
+  var modal = document.getElementById('vidModal');
+  var modalInner = document.getElementById('vidModalInner');
+  var iframe = document.getElementById('vidIframe');
+
+  var state = { cat: 'shorts', year: null };
+  var data = { shorts: null, official: null, unofficial: null };
+  var shortsLoading = false;
+
+  function videoId(url) {
+    var m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  function sortDesc(list) {
+    return list.slice().sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  }
+  function prepManual(list) {
+    var out = [];
+    list.forEach(function (it) {
+      var id = videoId(it.url);
+      if (!id) { console.warn('無法解析影片網址：', it.url); return; }
+      out.push({ id: id, title: it.title, date: String(it.date).replace(/\./g, '-') });
+    });
+    return sortDesc(out);
+  }
+  data.official = prepManual(OFFICIAL_VIDEOS);
+  data.unofficial = prepManual(UNOFFICIAL_VIDEOS);
+
+  async function loadShorts() {
+    var items = [], token = '';
+    do {
+      var url = 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50'
+        + '&playlistId=' + SHORTS_PLAYLIST + '&key=' + API_KEY + (token ? '&pageToken=' + token : '');
+      var res = await fetch(url);
+      var json = await res.json();
+      if (json.error) throw new Error(json.error.message);
+      (json.items || []).forEach(function (it) {
+        var s = it.snippet;
+        if (!s || !s.resourceId || !s.resourceId.videoId) return;
+        if (s.title === 'Private video' || s.title === 'Deleted video') return;
+        items.push({ id: s.resourceId.videoId, title: s.title || '', date: (s.publishedAt || '').slice(0, 10) });
+      });
+      token = json.nextPageToken || '';
+    } while (token);
+    return sortDesc(items);
+  }
+
+  function setStatus(text) {
+    if (text) { statusTextEl.textContent = text; statusEl.style.display = ''; }
+    else { statusEl.style.display = 'none'; }
+  }
+
+  function yearsOf(list) {
+    var c = {};
+    list.forEach(function (v) { var y = v.date.slice(0, 4); c[y] = (c[y] || 0) + 1; });
+    return Object.keys(c).sort().reverse().map(function (y) { return { year: y, n: c[y] }; });
+  }
+
+  function makeCard(v) {
+    var a = document.createElement('a');
+    a.className = 'video-card';
+    a.href = 'https://www.youtube.com/watch?v=' + v.id;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.addEventListener('click', function (e) { e.preventDefault(); openModal(v); });
+    var img = document.createElement('img');
+    img.className = 'video-thumb';
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = 'https://i.ytimg.com/vi/' + v.id + (state.cat === 'shorts' ? '/hqdefault.jpg' : '/mqdefault.jpg');
+    var info = document.createElement('div');
+    info.className = 'video-info';
+    var t = document.createElement('div');
+    t.className = 'video-title';
+    t.textContent = v.title || '（無標題）';
+    var d = document.createElement('div');
+    d.className = 'video-date';
+    d.textContent = v.date.replace(/-/g, '.');
+    info.appendChild(t);
+    info.appendChild(d);
+    a.appendChild(img);
+    a.appendChild(info);
+    return a;
+  }
+
+  function render() {
+    var list = data[state.cat];
+    yearsEl.innerHTML = '';
+    gridEl.innerHTML = '';
+    gridEl.classList.toggle('shorts', state.cat === 'shorts');
+    if (list === null) { setStatus('載入中…'); return; }
+    var years = yearsOf(list);
+    if (!years.length) {
+      setStatus(state.cat === 'shorts' ? '還沒有 Shorts' : '還沒有影片');
+      return;
+    }
+    setStatus('');
+    if (!years.some(function (y) { return y.year === state.year; })) state.year = years[0].year;
+    years.forEach(function (y) {
+      var b = document.createElement('button');
+      b.className = 'vid-year' + (y.year === state.year ? ' active' : '');
+      b.dataset.year = y.year;
+      b.textContent = y.year + '（' + y.n + '）';
+      yearsEl.appendChild(b);
+    });
+    list.filter(function (v) { return v.date.slice(0, 4) === state.year; })
+      .forEach(function (v) { gridEl.appendChild(makeCard(v)); });
+  }
+
+  function selectCat(cat) {
+    state.cat = cat;
+    state.year = null;
+    Array.prototype.forEach.call(tabsEl.querySelectorAll('.vid-tab'), function (b) {
+      b.classList.toggle('active', b.dataset.cat === cat);
+    });
+    render();
+    if (cat === 'shorts' && data.shorts === null && !shortsLoading) {
+      shortsLoading = true;
+      loadShorts().then(function (list) {
+        data.shorts = list;
+        shortsLoading = false;
+        if (state.cat === 'shorts') render();
+      }).catch(function (err) {
+        shortsLoading = false;
+        if (state.cat === 'shorts') setStatus('載入失敗：' + err.message);
+      });
+    }
+  }
+
+  tabsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.vid-tab');
+    if (b && b.dataset.cat !== state.cat) selectCat(b.dataset.cat);
+  });
+  yearsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.vid-year');
+    if (b) { state.year = b.dataset.year; render(); }
+  });
+
+  function openModal(v) {
+    modalInner.classList.toggle('short', state.cat === 'shorts');
+    document.getElementById('vidTitle').textContent = v.title || '';
+    document.getElementById('vidYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+    iframe.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    iframe.src = '';
+    document.body.style.overflow = '';
+  }
+  document.getElementById('vidClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  selectCat('shorts');
+})();
+</script>
 </body>
 </html>
