@@ -35,6 +35,18 @@
     '愛喝水才能繼續應援蔻達喔 💧',
   ];
 
+  /* ── 2026-12-26 08:00（台灣時間）起開放擲筊，抽籤前須先擲出聖筊（網址加 ?asof=ISO時間 可模擬） ── */
+  const CUTOFF = new Date('2026-12-26T08:00:00+08:00').getTime();
+  const asofParam = new URLSearchParams(location.search).get('asof');
+  const asofTime = asofParam ? new Date(asofParam).getTime() : NaN;
+  const JIAO_MODE = (isNaN(asofTime) ? Date.now() : asofTime) >= CUTOFF;
+  const JIAO_NEED_MSG = '請先擲筊詢問詩雨土地公要許願的項目，獲得聖筊一次就能抽籤';
+
+  const JR = {
+    holy: { type: '聖筊', cls: 'coda-jr-holy', msgs: ['阿統點頭啦！趕快行動🐸', '呱呱們！跟隨我吧！🐸', '如果是阿統的話就這樣做！🐸'] },
+    yin:  { type: '陰筊', cls: 'coda-jr-yin',  msgs: ['阿統搖頭搖頭…（ㄋ真爛🐸）', '嗯…阿統不同意🐸', '不行不行，呱呱再想想🐸'] },
+    xiao: { type: '笑筊', cls: 'coda-jr-xiao', msgs: ['再問一次吧…（阿統在偷笑🐸）', '再大聲點聽不到？...（不講出來窩怎麼知道🐸）', '阿統覺得要不再試試看？...（叫ㄋ試就試🐸）'] }
+  };
   /* ── 注入 CSS ── */
   const style = document.createElement('style');
   style.textContent = `
@@ -383,13 +395,114 @@
     }
 
     #coda-drink-ok:hover { background: #1f7a6e; }
-  `;
+
+    /* ── 擲筊 overlay ── */
+    #coda-jiao-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 9100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: coda-fade-in .2s ease;
+    }
+    #coda-jiao-overlay.hidden { display: none; }
+    #coda-jiao-box {
+      background: #e6f4f0;
+      border: 1px solid rgba(42,157,143,.2);
+      border-radius: 1rem;
+      padding: 1.8rem 1.8rem 1.5rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      position: relative;
+      animation: coda-box-in .25s ease;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    #coda-close-jiao {
+      position: absolute;
+      top: .8rem; right: .8rem;
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      color: #4a7a6e;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .coda-jiao-title { font-size: 1.1rem; color: #1a3028; letter-spacing: .22em; margin-bottom: .4rem; }
+    .coda-jiao-hint { font-size: .8rem; color: #4a7a6e; line-height: 1.6; margin-bottom: .6rem; }
+    #coda-jiao-wrap { display: flex; gap: 2.5rem; align-items: flex-end; justify-content: center; height: 140px; overflow: visible; }
+    .coda-jiao { width: 52px; height: 96px; display: inline-block; position: relative; }
+    .coda-jiao.dome {
+      border-radius: 52px 6px 6px 52px;
+      background: radial-gradient(ellipse 50% 48% at 22% 46%, rgba(245,185,130,.65), transparent 52%), radial-gradient(ellipse 90% 95% at 45% 50%, #cc7838, #8b3818 55%, #5a1e08 100%);
+      box-shadow: -4px 4px 12px rgba(0,0,0,.35), inset 2px 0 5px rgba(255,160,80,.15);
+    }
+    .coda-jiao.flat {
+      border-radius: 6px 52px 52px 6px;
+      background: linear-gradient(165deg, #a85828, #8b3818 25%, #cc7838 50%, #7a2e14 75%, #5a1e08 100%);
+      box-shadow: 4px 4px 12px rgba(0,0,0,.35), inset -2px 0 5px rgba(0,0,0,.2);
+    }
+    @keyframes coda-jthrow {
+      0%   { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-60px) rotate(270deg); }
+      55%  { transform: translateY(-80px) rotate(630deg); }
+      80%  { transform: translateY(-12px) rotate(960deg); }
+      92%  { transform: translateY(7px) rotate(1020deg); }
+      100% { transform: translateY(0) rotate(1080deg); }
+    }
+    .coda-jiao.ta { animation: coda-jthrow 1s cubic-bezier(.22,.61,.36,1) forwards; }
+    #coda-jiao-result { min-height: 3.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; margin: .4rem 0 .8rem; }
+    .coda-jr-type { font-size: 1.25rem; font-weight: 700; }
+    .coda-jr-holy { color: #2a9d8f; }
+    .coda-jr-yin  { color: #6b7a73; }
+    .coda-jr-xiao { color: #c8820a; }
+    .coda-jr-msg { font-size: .84rem; color: #4a7a6e; font-style: italic; }
+    #coda-jiao-btn {
+      background: #2a9d8f;
+      color: #fff;
+      border: none;
+      border-radius: 2rem;
+      padding: .6rem 1.8rem;
+      font-family: inherit;
+      font-size: .9rem;
+      letter-spacing: .15em;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    #coda-jiao-btn:hover { background: #1f7a6e; }
+    #coda-jiao-btn:disabled { opacity: .5; cursor: default; background: #2a9d8f; }
+
+    /* ── 提示 toast ── */
+    #coda-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 140px;
+      transform: translateX(-50%);
+      z-index: 9200;
+      background: rgba(26,48,40,.92);
+      color: #e6f4f0;
+      padding: .6rem 1.1rem;
+      border-radius: .6rem;
+      font-size: .82rem;
+      line-height: 1.6;
+      font-family: 'Noto Sans TC', sans-serif;
+      max-width: min(90vw, 380px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+    }
+    #coda-toast.show { opacity: 1; }  `;
   document.head.appendChild(style);
 
   /* ── 注入 HTML ── */
   const html = `
     <div id="coda-mascot">
       <div id="coda-mascot-menu" class="hidden">
+        ${JIAO_MODE ? '<button class="coda-menu-btn" id="coda-btn-jiao">🙏 擲筊</button>' : ''}
         <button class="coda-menu-btn" id="coda-btn-draw">🎋 抽籤</button>
         <button class="coda-menu-btn" id="coda-btn-drink">💧 喝水</button>
       </div>
@@ -399,6 +512,21 @@
       </div>
     </div>
 
+    ${JIAO_MODE ? `
+    <div id="coda-jiao-overlay" class="hidden">
+      <div id="coda-jiao-box">
+        <button id="coda-close-jiao" title="關閉">✕</button>
+        <div class="coda-jiao-title">擲筊</div>
+        <div class="coda-jiao-hint">心中默念想問的話<br>點擊擲筊</div>
+        <div id="coda-jiao-wrap">
+          <div class="coda-jiao dome" id="coda-j1"></div>
+          <div class="coda-jiao flat" id="coda-j2"></div>
+        </div>
+        <div id="coda-jiao-result"></div>
+        <button id="coda-jiao-btn">擲筊</button>
+      </div>
+    </div>` : ''}
+    <div id="coda-toast"></div>
     <div id="coda-fortune-overlay" class="hidden">
       <div id="coda-fortune-box">
         <button id="coda-close-fortune" title="關閉">✕</button>
@@ -457,6 +585,7 @@
   let currentFortune = null;
   let drawing = false;
   let selectedCategory = '';
+  let gotHolyJiao = false;
 
   /* ── 元素取用 ── */
   const gif       = document.getElementById('coda-mascot-gif');
@@ -482,6 +611,7 @@
   document.getElementById('coda-btn-draw').addEventListener('click', function () {
     menu.classList.add('hidden');
     menuOpen = false;
+    if (JIAO_MODE && !gotHolyJiao) { showToast(JIAO_NEED_MSG); return; }
     overlay.classList.remove('hidden');
     resetFortune();
   });
@@ -511,6 +641,7 @@
 
   document.getElementById('coda-draw-btn').addEventListener('click', function () {
     if (drawing) return;
+    if (JIAO_MODE && !gotHolyJiao) { overlay.classList.add('hidden'); showToast(JIAO_NEED_MSG); return; }
     drawing = true;
 
     if (window.codaMusic) window.codaMusic.duck();
@@ -527,6 +658,7 @@
       currentFortune = fortune;
       showFortune(fortune);
       drawing = false;
+      gotHolyJiao = false;
       if (window.codaMusic) window.codaMusic.unduck();
     }
 
@@ -562,7 +694,10 @@
     document.getElementById('coda-result-area').classList.remove('show');
   }
 
-  document.getElementById('coda-draw-again').addEventListener('click', resetFortune);
+  document.getElementById('coda-draw-again').addEventListener('click', function () {
+    if (JIAO_MODE && !gotHolyJiao) { overlay.classList.add('hidden'); showToast(JIAO_NEED_MSG); return; }
+    resetFortune();
+  });
 
   document.getElementById('coda-btn-skip').addEventListener('click', function () {
     overlay.classList.add('hidden');
@@ -641,6 +776,68 @@
     if (e.target === slipModal) closeSlipModal();
   });
 
+  /* ── 提示 toast ── */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('coda-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+
+  /* ── 擲筊（2026-12-26 08:00 起） ── */
+  if (JIAO_MODE) {
+    var jiaoOverlay = document.getElementById('coda-jiao-overlay');
+    var jiaoBtn = document.getElementById('coda-jiao-btn');
+    var jiaoResult = document.getElementById('coda-jiao-result');
+    var j1 = document.getElementById('coda-j1');
+    var j2 = document.getElementById('coda-j2');
+    var jiaoThrowing = false;
+
+    function resetJiaoView() {
+      j1.className = 'coda-jiao dome';
+      j2.className = 'coda-jiao flat';
+      jiaoResult.innerHTML = '<div class="coda-jr-msg">準備好了，就擲一次筊吧。</div>';
+    }
+
+    document.getElementById('coda-btn-jiao').addEventListener('click', function () {
+      menu.classList.add('hidden');
+      menuOpen = false;
+      if (!jiaoThrowing && !gotHolyJiao) resetJiaoView();
+      jiaoOverlay.classList.remove('hidden');
+    });
+    document.getElementById('coda-close-jiao').addEventListener('click', function () {
+      jiaoOverlay.classList.add('hidden');
+    });
+    jiaoOverlay.addEventListener('click', function (e) {
+      if (e.target === jiaoOverlay) jiaoOverlay.classList.add('hidden');
+    });
+
+    jiaoBtn.addEventListener('click', function () {
+      if (jiaoThrowing) return;
+      jiaoThrowing = true;
+      jiaoBtn.disabled = true;
+      jiaoResult.innerHTML = '';
+      var roll = Math.random(), key, d1, d2;
+      if (roll < 0.5)       { key = 'holy'; d1 = true;  d2 = false; }
+      else if (roll < 0.75) { key = 'yin';  d1 = false; d2 = false; }
+      else                  { key = 'xiao'; d1 = true;  d2 = true;  }
+      j1.className = 'coda-jiao ta';
+      j2.className = 'coda-jiao ta';
+      setTimeout(function () {
+        j1.className = 'coda-jiao ' + (d1 ? 'dome' : 'flat');
+        j2.className = 'coda-jiao ' + (d2 ? 'dome' : 'flat');
+        var r = JR[key];
+        var msg = r.msgs[Math.floor(Math.random() * r.msgs.length)];
+        jiaoResult.innerHTML = '<div class="coda-jr-type ' + r.cls + '">' + r.type + '</div><div class="coda-jr-msg"></div>';
+        jiaoResult.lastChild.textContent = msg;
+        if (key === 'holy') gotHolyJiao = true;
+        jiaoBtn.disabled = false;
+        jiaoThrowing = false;
+      }, 1050);
+    });
+  }
   /* ── 喝水 ── */
   document.getElementById('coda-btn-drink').addEventListener('click', function () {
     menu.classList.add('hidden');

@@ -58,7 +58,14 @@
     .nav-links { display: flex; gap: 1.4rem; list-style: none; flex-wrap: wrap; }
     .nav-links a { color: var(--text-muted); text-decoration: none; font-size: .85rem; letter-spacing: .05em; transition: color .2s; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-    .site-header { text-align:center; padding:2.5rem 1rem 1.4rem; border-bottom:1px solid var(--border); background:rgba(9,12,6,0.45); backdrop-filter:blur(6px); }
+
+    /* 2026-12-26 08:00（台灣時間）起隱藏：抽籤、喝水、綁籤牆、擲筊 */
+    html.post-cut .qian-card,
+    html.post-cut .fortune-result-card,
+    html.post-cut .water-card,
+    html.post-cut .slip-card,
+    html.post-cut .jiao-card,
+    html.post-cut .slip-dialog { display: none !important; }    .site-header { text-align:center; padding:2.5rem 1rem 1.4rem; border-bottom:1px solid var(--border); background:rgba(9,12,6,0.45); backdrop-filter:blur(6px); }
     .days-label { font-size:.78rem; color:var(--text-muted); letter-spacing:.18em; }
     .countdown-row { display:flex; align-items:flex-end; justify-content:center; gap:.6rem; margin:.3rem 0; flex-wrap:wrap; }
     .cd-unit { display:flex; flex-direction:column; align-items:center; gap:.1rem; }
@@ -344,7 +351,13 @@
     @media(max-width:900px){.main{grid-template-columns:1fr 1fr}.left-col{grid-column:1/-1}.gb-panel{grid-column:1/-1}.portrait-panel{grid-column:1}.right-area{grid-column:2;justify-self:start}.right-panel{max-width:none}.new-cards{width:100%}}
     @media(max-width:580px){.main{grid-template-columns:1fr}.left-col,.gb-panel,.portrait-panel,.right-area{grid-column:1;max-width:none;justify-self:auto}}
   </style>
-</head>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search).get('asof');
+  var t = p ? new Date(p).getTime() : Date.now();
+  if (t >= new Date('2026-12-26T08:00:00+08:00').getTime()) document.documentElement.classList.add('post-cut');
+})();
+</script></head>
 <body>
 
 <div id="stars"></div>
