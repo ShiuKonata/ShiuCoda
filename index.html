@@ -43,6 +43,8 @@
       min-height: 100vh;
     }
 
+    html { scrollbar-gutter: stable; }
+
     /* ── 導覽列 ── */
     nav {
       position: sticky;
@@ -55,6 +57,8 @@
       align-items: center;
       justify-content: space-between;
       padding: .8rem 2rem;
+      flex-wrap: wrap;
+      gap: .5rem;
     }
 
     .nav-logo {
@@ -67,8 +71,9 @@
 
     .nav-links {
       display: flex;
-      gap: 1.6rem;
+      gap: 1.4rem;
       list-style: none;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -605,7 +610,7 @@
       .hero-art .art-placeholder { width: 220px; height: 300px; }
       .hero-name-jp { font-size: 2rem; }
       nav { padding: .7rem 1rem; }
-      .nav-links { gap: .9rem; }
+      .nav-links { gap: .8rem; }
       section { padding: 2rem 1.2rem; }
     }
   </style>

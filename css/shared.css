@@ -28,6 +28,8 @@ body {
 }
 
 /* ── 導覽列 ── */
+html { scrollbar-gutter: stable; }
+
 nav {
   position: sticky;
   top: 0;
