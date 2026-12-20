@@ -168,6 +168,7 @@
   <div class="vid-tabs" id="vidTabs">
     <button class="vid-tab active" data-cat="shorts">官方精華短片</button>
     <button class="vid-tab" data-cat="official">官方精華影片</button>
+    <button class="vid-tab" data-cat="unofficialShorts">非官方精華短片</button>
     <button class="vid-tab" data-cat="unofficial">非官方精華影片</button>
   </div>
   <div class="vid-years" id="vidYears"></div>
@@ -217,8 +218,12 @@
     { date: "2026.02.14", title: "這是什麼好玩遊戲??!!!!💧詩雨蔻達#劍紙三國", url: "https://www.youtube.com/watch?v=tYvq7Q6prns" },
     { date: "2026.12.19", title: "【玉山攻頂vlog】COCOCO玉山我要上來囉!! 💧詩雨蔻達", url: "https://www.youtube.com/watch?v=5IOkeeHiscw" },
   ];
+  var UNOFFICIAL_SHORTS = [
+    // { date: '2024.01.01', title: '短片名稱', url: 'https://youtube.com/shorts/影片ID' },
+  ];
   var UNOFFICIAL_VIDEOS = [
-    // { date: '2024.01.01', title: '影片名稱', url: 'https://youtu.be/影片ID' },
+    { date: "2023.06.11", title: "隨堂抽考Bo鼠剛剛說要送什麼生日禮物給CODA，Rumi：電吉他、AG08？【詩雨蔻達 / Rumi懶貓子 / 懶貓】【Vtuber精華】", url: "https://www.youtube.com/watch?v=7ksuhWjpTXA" },
+    { date: "2024.04.17", title: "【Vtuber精華】賭博末世錄 - 天意弄人，眼看穩贏的局面，卻意外輸給對手，慘賠身家1/4的財產!! @SHIUCODA", url: "https://www.youtube.com/watch?v=XMjsqBpkVvs" },
   ];
 
   var tabsEl = document.getElementById('vidTabs');
@@ -231,7 +236,8 @@
   var iframe = document.getElementById('vidIframe');
 
   var state = { cat: 'shorts', year: null };
-  var data = { shorts: null, official: null, unofficial: null };
+  var data = { shorts: null, official: null, unofficialShorts: null, unofficial: null };
+  function isShortCat(c) { return c === 'shorts' || c === 'unofficialShorts'; }
   var shortsLoading = false;
 
   function videoId(url) {
@@ -251,6 +257,7 @@
     return sortDesc(out);
   }
   data.official = prepManual(OFFICIAL_VIDEOS);
+  data.unofficialShorts = prepManual(UNOFFICIAL_SHORTS);
   data.unofficial = prepManual(UNOFFICIAL_VIDEOS);
 
   async function loadShorts() {
@@ -294,7 +301,7 @@
     img.className = 'video-thumb';
     img.loading = 'lazy';
     img.alt = '';
-    img.src = 'https://i.ytimg.com/vi/' + v.id + (state.cat === 'shorts' ? '/hqdefault.jpg' : '/mqdefault.jpg');
+    img.src = 'https://i.ytimg.com/vi/' + v.id + (isShortCat(state.cat) ? '/hqdefault.jpg' : '/mqdefault.jpg');
     var info = document.createElement('div');
     info.className = 'video-info';
     var t = document.createElement('div');
@@ -314,11 +321,11 @@
     var list = data[state.cat];
     yearsEl.innerHTML = '';
     gridEl.innerHTML = '';
-    gridEl.classList.toggle('shorts', state.cat === 'shorts');
+    gridEl.classList.toggle('shorts', isShortCat(state.cat));
     if (list === null) { setStatus('載入中…'); return; }
     var years = yearsOf(list);
     if (!years.length) {
-      setStatus(state.cat === 'shorts' ? '還沒有 Shorts' : '還沒有影片');
+      setStatus(isShortCat(state.cat) ? '還沒有短片' : '還沒有影片');
       return;
     }
     setStatus('');
@@ -364,7 +371,7 @@
   });
 
   function openModal(v) {
-    modalInner.classList.toggle('short', state.cat === 'shorts');
+    modalInner.classList.toggle('short', isShortCat(state.cat));
     document.getElementById('vidTitle').textContent = v.title || '';
     document.getElementById('vidYt').href = 'https://www.youtube.com/watch?v=' + v.id;
     iframe.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0';
