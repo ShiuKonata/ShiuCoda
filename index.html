@@ -539,8 +539,8 @@
 
     /* ── 社群連結 ── */
     .hero-links {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(6, 38px);
       gap: .55rem;
       margin-top: .6rem;
     }
@@ -566,6 +566,16 @@
     .hero-link-btn.fb   { background: #1877f2; }
     .hero-link-btn.ig   { background: radial-gradient(circle at 30% 110%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
     .hero-link-btn.diary { background: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: -.02em; }
+    .hero-link-btn.threads { background: #000; }
+    .hero-link-btn.clusters { background: #fff; }
+    .hero-link-btn.spotify { background: #1db954; }
+    .hero-link-btn.sv { background: #ff5a5f; }
+    .hero-link-btn.am { background: linear-gradient(135deg, #fa5c70 0%, #fa233b 100%); }
+    .hero-link-btn.clusters img, .hero-link-btn.sv img { width: 100%; height: 100%; display: block; }
+    .hero-link-btn.clusters img { object-fit: contain; padding: 4px; box-sizing: border-box; }
+    .hero-link-btn.sv img { object-fit: cover; border-radius: 50%; }
+    .hero-link-btn.clusters, .hero-link-btn.sv { overflow: hidden; }
+    @media (max-width: 380px) { .hero-links { grid-template-columns: repeat(6, 34px); gap: .4rem; } .hero-link-btn { width: 34px; height: 34px; } }
 
     /* ── 燈箱 ── */
     #lightbox {
@@ -658,6 +668,26 @@
       </a>
       <!-- 詩雨國日記 -->
       <a class="hero-link-btn diary" href="https://sh1uc0da.github.io/shiu-diary/%E8%A9%A9%E9%9B%A8%E5%9C%8B%E6%97%A5%E8%A8%98.html" target="_blank" title="詩雨國日記">日記</a>
+      <!-- Threads -->
+      <a class="hero-link-btn threads" href="https://www.threads.com/@shiucoda?hl=zh-tw" target="_blank" rel="noopener" title="Threads">
+        <svg viewBox="0 0 24 24"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>
+      </a>
+      <!-- Clusters -->
+      <a class="hero-link-btn clusters" href="https://clusters.tw/profile/AB3BD3A6-66CF-4F45-84F0-7B4C332FD521/works" target="_blank" rel="noopener" title="Clusters">
+        <img src="images/icons/clusters.png" alt="Clusters" draggable="false">
+      </a>
+      <!-- Spotify -->
+      <a class="hero-link-btn spotify" href="https://open.spotify.com/artist/3oHbR609cvvsDZwxT09nQX" target="_blank" rel="noopener" title="Spotify">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+      </a>
+      <!-- StreetVoice 街聲 -->
+      <a class="hero-link-btn sv" href="https://streetvoice.com/sh1uc0da/" target="_blank" rel="noopener" title="StreetVoice 街聲">
+        <img src="images/icons/Streetvoice.jpg" alt="StreetVoice" draggable="false">
+      </a>
+      <!-- Apple Music -->
+      <a class="hero-link-btn am" href="https://music.apple.com/tw/artist/%E8%A9%A9%E9%9B%A8%E8%94%BB%E9%81%94/1870721624" target="_blank" rel="noopener" title="Apple Music">
+        <svg viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></svg>
+      </a>
     </div>
   </div>
 </div>
