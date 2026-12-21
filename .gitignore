@@ -1,0 +1,18 @@
+# 機密 / 金鑰
+google_key.json.json
+
+# 已改由 Cloudflare R2 提供的圖片（不要放進 GitHub）
+images/artwork/
+images/gallery/
+images/character/
+images/banners/
+images/mascot/
+images/postcards/
+
+# 追思頁的本機素材（走 R2）
+memorial/bg.webp
+memorial/portrait.webp
+memorial/paper-thanks.gif
+
+# Live2D 模型本體（走 Worker，不公開）
+live2d/atong/
