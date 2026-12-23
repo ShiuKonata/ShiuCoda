@@ -149,6 +149,31 @@
     }
 
     #lightbox-close:hover { opacity: 1; }
+
+    /* ── 搜尋 ── */
+    .artwork-search {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-bottom: 1rem;
+    }
+    .artwork-search input {
+      flex: 0 1 22rem;
+      min-width: 0;
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: .55rem 1.1rem;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+    }
+    .artwork-search input:focus { border-color: var(--accent); }
+    #artwork-search-count { font-size: .8rem; color: var(--text-muted); }
+    .artwork-source { font-size: .68rem; opacity: .65; margin-top: .15rem; }
   </style>
 </head>
 <body style="--page-bg: url('https://shiucoda-assets.hirerikagami.workers.dev/banners/artwork-banner.jpg')" data-audio="/ShiuCoda/audio/bgm-artwork.mp3">
@@ -176,6 +201,10 @@
 </div>
 
 <main>
+  <div class="artwork-search">
+    <input type="search" id="artwork-search" placeholder="🔍 輸入暱稱找找你的畫像" aria-label="搜尋畫作" autocomplete="off">
+    <span id="artwork-search-count"></span>
+  </div>
   <div class="tab-bar" id="tab-bar"></div>
   <div class="tab-bar" id="sub-tab-bar" style="margin-top:.5rem;display:none"></div>
   <div class="artwork-grid" id="artwork-grid"></div>
@@ -606,16 +635,40 @@
     });
   }
 
+  // ── 搜尋：跨全部分類比對圖片說明 ──
+  let searchQuery = '';
+
+  function normalizeText(s) {
+    return s.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function allImages() {
+    const list = [];
+    CATEGORIES.forEach(c => {
+      if (c.subtabs) {
+        c.subtabs.forEach(t => t.images.forEach(img =>
+          list.push({ ...img, folder: `${c.folder}/${t.subfolder}`, source: `${c.label}・${t.label}` })));
+      } else {
+        c.images.forEach(img => list.push({ ...img, folder: c.folder, source: c.label }));
+      }
+    });
+    return list;
+  }
+
   function renderGrid() {
     const cat = CATEGORIES[currentTab];
     const grid = document.getElementById('artwork-grid');
-    const images = cat.subtabs ? cat.subtabs[currentSubTab].images : cat.images;
     const folder = cat.subtabs
       ? `${cat.folder}/${cat.subtabs[currentSubTab].subfolder}`
       : cat.folder;
+    const images = searchQuery
+      ? allImages().filter(img => normalizeText(img.caption).includes(searchQuery))
+      : (cat.subtabs ? cat.subtabs[currentSubTab].images : cat.images);
+    document.getElementById('artwork-search-count').textContent =
+      searchQuery && images.length ? `找到 ${images.length} 張` : '';
 
     if (!images.length) {
-      grid.innerHTML = '<div class="artwork-empty">🖌️ 即將上線，敬請期待</div>';
+      grid.innerHTML = `<div class="artwork-empty">${searchQuery ? '🔍 找不到這個名字' : '🖌️ 即將上線，敬請期待'}</div>`;
       renderArtworkPagination(0);
       return;
     }
@@ -623,10 +676,10 @@
     if (currentPage > totalPages) currentPage = totalPages;
     const pageItems = images.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
     grid.innerHTML = pageItems.map(img => {
-      const src = `https://shiucoda-assets.hirerikagami.workers.dev/artwork/${folder}/${img.file}`;
+      const src = `https://shiucoda-assets.hirerikagami.workers.dev/artwork/${img.folder || folder}/${img.file}`;
       return `<div class="artwork-item" onclick="openLightbox('${src}')">
         <img src="${src}" alt="${img.caption}" draggable="false" oncontextmenu="return false">
-        <div class="artwork-caption">${img.caption}</div>
+        <div class="artwork-caption">${img.caption}${img.source ? `<div class="artwork-source">${img.source}</div>` : ''}</div>
       </div>`;
     }).join('');
     renderArtworkPagination(totalPages);
@@ -673,6 +726,22 @@
   buildTabs();
   buildSubTabs();
   renderGrid();
+
+  const searchInput = document.getElementById('artwork-search');
+  function applySearch() {
+    const q = normalizeText(searchInput.value);
+    if (q === searchQuery) return;
+    searchQuery = q;
+    currentPage = 1;
+    document.getElementById('tab-bar').style.display = q ? 'none' : '';
+    if (q) document.getElementById('sub-tab-bar').style.display = 'none';
+    else buildSubTabs();
+    renderGrid();
+  }
+  // 注音 / 拼音組字中先不搜尋，選完字再更新
+  searchInput.addEventListener('input', e => { if (!e.isComposing) applySearch(); });
+  searchInput.addEventListener('compositionend', applySearch);
+  searchInput.addEventListener('search', applySearch);
 </script>
 <script src="js/music.js"></script>
 <script src="js/live2d.js"></script>
