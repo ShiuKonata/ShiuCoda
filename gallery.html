@@ -98,7 +98,19 @@
       display: block;
     }
 
-    .masonry-item.hidden { display: none; }
+    /* 直播截圖：依時間由左到右排列 */
+    .masonry.ordered {
+      columns: auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .9rem;
+      align-items: start;
+    }
+    .masonry.ordered .masonry-item { margin-bottom: 0; }
+    .masonry.ordered img { min-height: 60px; }
+    @media (max-width: 1000px) { .masonry.ordered { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px)  { .masonry.ordered { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 420px)  { .masonry.ordered { grid-template-columns: minmax(0, 1fr); } }
 
     .masonry-item:hover {
       transform: translateY(-3px);
@@ -264,182 +276,21 @@
 
 <main>
   <div class="gallery-tabs">
-    <button class="gallery-tab active" data-cat="live">直播截圖</button>
+    <button class="gallery-tab active" data-cat="2023">2023</button>
+    <button class="gallery-tab" data-cat="2024">2024</button>
+    <button class="gallery-tab" data-cat="2025">2025</button>
+    <button class="gallery-tab" data-cat="2026">2026</button>
+    <button class="gallery-tab" data-cat="other">其他</button>
     <button class="gallery-tab" data-cat="event">活動 / 線下</button>
     <span class="gallery-count"></span>
   </div>
 
-  <div class="masonry" id="masonryGrid">
-    <!-- ════════════════════════════════════════
-         新增圖片範例：
-         複製下方 <div> 區塊，修改以下欄位：
-           data-cat  = live | art | event | merch | other
-           src       = /ShiuCoda/images/gallery/你的檔名.jpg
-           data-title = 圖片標題（顯示在燈箱）
-           data-date  = 日期（顯示在燈箱與卡片）
-           .masonry-caption-title 文字 = 卡片標題（可與 data-title 相同）
-         ════════════════════════════════════════ -->
-
-    <!-- 範例（隱藏，取消 hidden 即可顯示）：
-    <div class="masonry-item" data-cat="live" data-title="初配信" data-date="2023.02.25">
-      <img loading="lazy" src="/ShiuCoda/images/gallery/example.jpg" alt="初配信">
-      <div class="masonry-caption">
-        <div class="masonry-caption-title">初配信</div>
-        <div class="masonry-caption-date">2023.02.25</div>
-      </div>
-    </div>
-    -->
-
-    <div class="masonry-item" data-cat="live" data-title="學偶像Ano的俏皮可愛吐舌" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E5%AD%B8%E5%81%B6%E5%83%8FAno%E7%9A%84%E4%BF%8F%E7%9A%AE%E5%8F%AF%E6%84%9B%E5%90%90%E8%88%8C.jpg" alt="學偶像Ano的俏皮可愛吐舌">
-      <div class="masonry-caption">
-        <div class="masonry-caption-title">學偶像Ano的俏皮可愛吐舌</div>
-        <div class="masonry-caption-date"></div>
-      </div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="兩人於20230311登記結婚" data-date="2023.03.11">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E5%85%A9%E4%BA%BA%E6%96%BC20230311%E7%99%BB%E8%A8%98%E7%B5%90%E5%A9%9A.jpg" alt="兩人於20230311登記結婚">
-      <div class="masonry-caption">
-        <div class="masonry-caption-title">兩人於20230311登記結婚</div>
-        <div class="masonry-caption-date">2023.03.11</div>
-      </div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="只要專心的時候嘴巴都會微微的張開" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E5%8F%AA%E8%A6%81%E5%B0%88%E5%BF%83%E7%9A%84%E6%99%82%E5%80%99%E5%98%B4%E5%B7%B4%E9%83%BD%E6%9C%83%E5%BE%AE%E5%BE%AE%E7%9A%84%E5%BC%B5%E9%96%8B.jpg" alt="只要專心的時候嘴巴都會微微的張開">
-      <div class="masonry-caption">
-        <div class="masonry-caption-title">只要專心的時候嘴巴都會微微的張開</div>
-        <div class="masonry-caption-date"></div>
-      </div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_1.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_2.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_3.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_4.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_5.jpg" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_6.jpg" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_7.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_8.jpg" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_9.jpg" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/coda_bad%20girl.png" alt="">
-      <div class="masonry-caption"><div class="masonry-caption-title"></div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="扣妲" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E6%89%A3%E5%A6%B2.png" alt="扣妲">
-      <div class="masonry-caption"><div class="masonry-caption-title">扣妲</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="濕氣卡士達偉志" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E6%BF%95%E6%B0%A3%E5%8D%A1%E5%A3%AB%E9%81%94%E5%81%89%E5%BF%97.png" alt="濕氣卡士達偉志">
-      <div class="masonry-caption"><div class="masonry-caption-title">濕氣卡士達偉志</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="live" data-title="阿爾卑斯山" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/live/%E9%98%BF%E7%88%BE%E5%8D%91%E6%96%AF%E5%B1%B1.png" alt="阿爾卑斯山">
-      <div class="masonry-caption"><div class="masonry-caption-title">阿爾卑斯山</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="2023 ACE" data-date="2023">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/2023%20ACE.jpg" alt="2023 ACE">
-      <div class="masonry-caption"><div class="masonry-caption-title">2023 ACE</div><div class="masonry-caption-date">2023</div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="2023 ACE 展" data-date="2023">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/2023%20ACE%E5%B1%95.jpg" alt="2023 ACE展">
-      <div class="masonry-caption"><div class="masonry-caption-title">2023 ACE 展</div><div class="masonry-caption-date">2023</div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="2023 咖啡廳" data-date="2023">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/2023%20%E5%92%96%E5%95%A1%E5%BB%B3.jpg" alt="2023 咖啡廳">
-      <div class="masonry-caption"><div class="masonry-caption-title">2023 咖啡廳</div><div class="masonry-caption-date">2023</div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="2023 呱呱能量飲" data-date="2023">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/2023%E5%91%B1%E5%91%B1%E8%83%BD%E9%87%8F%E9%A3%B2.jpg" alt="2023呱呱能量飲">
-      <div class="masonry-caption"><div class="masonry-caption-title">2023 呱呱能量飲</div><div class="masonry-caption-date">2023</div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="2025 漫博" data-date="2025">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/2025%20%E6%BC%AB%E5%8D%9A.jpg" alt="2025 漫博">
-      <div class="masonry-caption"><div class="masonry-caption-title">2025 漫博</div><div class="masonry-caption-date">2025</div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="FF42" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/FF42.jpg" alt="FF42">
-      <div class="masonry-caption"><div class="masonry-caption-title">FF42</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="FF43" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/FF43.jpg" alt="FF43">
-      <div class="masonry-caption"><div class="masonry-caption-title">FF43</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="FF43 大安尋找足跡" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/FF43%20%E5%A4%A7%E5%AE%89%E5%B0%8B%E6%89%BE%E8%B6%B3%E8%B7%A1.jpg" alt="FF43 大安尋找足跡">
-      <div class="masonry-caption"><div class="masonry-caption-title">FF43 大安尋找足跡</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="FF47" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/FF47.jpg" alt="FF47">
-      <div class="masonry-caption"><div class="masonry-caption-title">FF47</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-    <div class="masonry-item hidden" data-cat="event" data-title="與麻麻的線下" data-date="">
-      <img loading="lazy" src="https://shiucoda-assets.hirerikagami.workers.dev/gallery/event/%E8%88%87%E9%BA%BB%E9%BA%BB%E7%9A%84%E7%B7%9A%E4%B8%8B.jpg" alt="與麻麻的線下">
-      <div class="masonry-caption"><div class="masonry-caption-title">與麻麻的線下</div><div class="masonry-caption-date"></div></div>
-    </div>
-
-  </div>
+  <div class="masonry" id="masonryGrid"></div>
 
   <div class="placeholder-block" id="emptyMsg" style="display:none">
     <span class="icon">🖼️</span>
     還沒有照片喔<br>
-    <span style="font-size:.78rem">把圖片放入 images/gallery/ 後新增到 gallery.html</span>
+    <span style="font-size:.78rem">即將上線，敬請期待</span>
   </div>
 </main>
 
@@ -460,6 +311,7 @@
   <div>2023.02.25 — 2026.12.25</div>
 </footer>
 
+<script src="js/gallery-data.js"></script>
 <script src="js/mascot.js"></script>
 <script src="js/music.js"></script>
 <script src="js/live2d.js"></script>
@@ -467,12 +319,13 @@
 document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 (function () {
   var tabs    = document.querySelectorAll('.gallery-tab');
-  var items   = document.querySelectorAll('.masonry-item');
+  var grid    = document.getElementById('masonryGrid');
   var countEl = document.querySelector('.gallery-count');
   var emptyEl = document.getElementById('emptyMsg');
-  var currentCat = 'live';
+  var R2 = 'https://shiucoda-assets.hirerikagami.workers.dev/gallery/';
+  var currentCat = '2023';
   var currentPage = 1;
-  var PAGE_SIZE = 10;
+  var pageItems = [];
 
   /* ── 分類過濾 + 分頁 ── */
   function filter(cat) {
@@ -481,25 +334,48 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') 
     renderPage();
   }
 
+  function srcOf(item) {
+    var folder = currentCat === 'event' ? 'event/' : 'live/';
+    return R2 + folder + item.f.split('/').map(encodeURIComponent).join('/');
+  }
+
+  function makeCard(item, idx) {
+    var card = document.createElement('div');
+    card.className = 'masonry-item';
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = srcOf(item);
+    img.alt = item.t || '';
+    card.appendChild(img);
+    if (item.t || item.d) {
+      var cap = document.createElement('div');
+      cap.className = 'masonry-caption';
+      [['masonry-caption-title', item.t], ['masonry-caption-date', item.d]].forEach(function(pair) {
+        var line = document.createElement('div');
+        line.className = pair[0];
+        line.textContent = pair[1] || '';
+        cap.appendChild(line);
+      });
+      card.appendChild(cap);
+    }
+    card.addEventListener('click', function() { openLightbox(idx); });
+    return card;
+  }
+
   function renderPage() {
-    var matched = Array.from(items).filter(function(item) {
-      return item.dataset.cat === currentCat;
-    });
+    var matched = window.GALLERY[currentCat] || [];
+    var size = currentCat === 'event' ? 10 : 30;
     var total = matched.length;
-    var totalPages = Math.ceil(total / PAGE_SIZE) || 1;
+    var totalPages = Math.ceil(total / size) || 1;
     if (currentPage > totalPages) currentPage = totalPages;
 
-    var start = (currentPage - 1) * PAGE_SIZE;
-    var end   = start + PAGE_SIZE;
-
-    items.forEach(function(item) { item.classList.add('hidden'); });
-    matched.slice(start, end).forEach(function(item) { item.classList.remove('hidden'); });
+    pageItems = matched.slice((currentPage - 1) * size, currentPage * size);
+    grid.classList.toggle('ordered', currentCat !== 'event');
+    grid.textContent = '';
+    pageItems.forEach(function(item, idx) { grid.appendChild(makeCard(item, idx)); });
 
     if (countEl) countEl.textContent = total > 0 ? '共 ' + total + ' 張' : '';
-    if (emptyEl) {
-      emptyEl.style.display = total === 0 ? '' : 'none';
-      emptyEl.innerHTML = '🖌️ 即將上線，敬請期待';
-    }
+    if (emptyEl) emptyEl.style.display = total === 0 ? '' : 'none';
 
     renderGalleryPagination(totalPages, total);
   }
@@ -538,7 +414,6 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') 
     });
   });
 
-  filter('live');
 
   /* ── Lightbox ── */
   var lb      = document.getElementById('lightbox');
@@ -549,19 +424,14 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') 
   var lbPrev  = document.getElementById('lbPrev');
   var lbNext  = document.getElementById('lbNext');
   var current = -1;
-  var visibleItems = [];
 
   function openLightbox(idx) {
-    visibleItems = Array.from(items).filter(function (i) {
-      return !i.classList.contains('hidden');
-    });
-    if (!visibleItems.length) return;
+    var item = pageItems[idx];
+    if (!item) return;
     current = idx;
-    var item = visibleItems[current];
-    var img  = item.querySelector('img');
-    lbImg.src    = img ? img.src : '';
-    lbTitle.textContent = item.dataset.title || '';
-    lbDate.textContent  = item.dataset.date  || '';
+    lbImg.src = srcOf(item);
+    lbTitle.textContent = item.t || '';
+    lbDate.textContent  = item.d || '';
     lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -572,17 +442,8 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') 
     lbImg.src = '';
   }
 
-  function prev() { openLightbox((current - 1 + visibleItems.length) % visibleItems.length); }
-  function next() { openLightbox((current + 1) % visibleItems.length); }
-
-  items.forEach(function (item, i) {
-    item.addEventListener('click', function () {
-      var vis = Array.from(items).filter(function (it) {
-        return !it.classList.contains('hidden');
-      });
-      openLightbox(vis.indexOf(item));
-    });
-  });
+  function prev() { openLightbox((current - 1 + pageItems.length) % pageItems.length); }
+  function next() { openLightbox((current + 1) % pageItems.length); }
 
   lbClose.addEventListener('click', closeLightbox);
   lbPrev.addEventListener('click',  function (e) { e.stopPropagation(); prev(); });
@@ -595,6 +456,8 @@ document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') 
     if (e.key === 'ArrowLeft')  prev();
     if (e.key === 'ArrowRight') next();
   });
+
+  renderPage();
 })();
 </script>
 </body>

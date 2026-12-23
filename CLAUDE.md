@@ -80,8 +80,8 @@ SHIUCODA/
 
 | 功能 | 路徑 |
 |------|------|
-| 回憶牆 / 直播截圖 | `images/gallery/live/` |
-| 回憶牆 / 線下活動 | `images/gallery/event/` |
+| 回憶牆 / 直播截圖 | R2 `gallery/live/` |
+| 回憶牆 / 線下活動 | R2 `gallery/event/` |
 | 明信片牆 | `images/postcards/` |
 | 畫廊 / 第一彈 | `images/artwork/第一彈呱民委託/` |
 | 畫廊 / 第二彈有背景 | `images/artwork/第二彈呱民委託/有背景/` |
@@ -99,8 +99,9 @@ SHIUCODA/
 - 歌曲統計分頁：讀取 Google 試算表 CSV，每頁顯示 10 首，支援年份切換 / 語系篩選 / 搜尋
 
 ### gallery.html
-- 預設分頁：直播截圖（無「全部」分頁）
-- 每頁 10 張，支援 Lightbox 放大
+- 分頁：2023 / 2024 / 2025 / 2026 / 其他 / 活動・線下（預設 2023，無「全部」分頁）
+- 直播截圖每頁 30 張、最舊在前（grid 左→右）；活動・線下每頁 10 張；支援 Lightbox 放大
+- 圖片清單在 `js/gallery-data.js`，圖片本體在 Cloudflare R2（`gallery/live/年份/`、`gallery/event/`），不放進 repo
 
 ### artwork.html
 - 第二彈呱民委託：有背景 / 無背景 子分頁
