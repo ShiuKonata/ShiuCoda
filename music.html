@@ -769,8 +769,7 @@ document.getElementById('music-search').addEventListener('input', function() {
 
 render();
 // ── 直播生涯歌曲統計 ──────────────────────────────────
-const SS_SPREADSHEET_ID = '1hC-VJ2lyGj_uBfgybDi4ycdmQlxera42o1rNtdFXdH0';
-const SS_GIDS = { '2026': '1765508669', '2025': '197402931', '2024': '1363418050', '2023': '695777376' };
+// 歌曲統計：2026/12/26 從試算表匯出的最終版本，之後不再更新
 const SS_LANG_COLORS = { '中文':'#e53935','英文':'#1e88e5','日文':'#8e24aa','自創曲':'#fb8c00','台語':'#43a047','V朋朋':'#00acc1','V朋朋唱歌':'#00acc1','其它語系':'#607d8b' };
 let ssActiveYear = '2026';
 let ssLoaded = false;
@@ -824,7 +823,9 @@ function parseStats(rows) {
     const row = rows[i];
     if (!row || row.every(c => !c)) continue;
     langCols.forEach(({ lang, nc, cc }) => {
-      const name = row[nc];
+      let name = row[nc];
+      // 略過試算表的公式錯誤值
+      if (/^#(N\/A|REF!|VALUE!|ERROR!|DIV\/0!|NAME\?)/.test(name || '')) name = '';
       const cnt  = parseInt(row[cc]) || 1;
       if (name && name.trim()) stats.songs[lang].push({ name: name.trim(), count: cnt });
     });
@@ -969,22 +970,12 @@ async function fetchStats(year) {
   const root = document.getElementById('ss-root');
   if (!root) return;
   root.innerHTML = '<div class="ss-loading"><span class="ss-spin"></span> 載入中…</div>';
-  const cacheKey = 'shiucoda_songstats_' + year;
-  try {
-    const c = sessionStorage.getItem(cacheKey);
-    if (c) {
-      const { data, time } = JSON.parse(c);
-      if (Date.now() - time < 30 * 60 * 1000) { renderStats(data); return; }
-    }
-  } catch(e) {}
-  const gid = SS_GIDS[year];
-  const url = 'https://docs.google.com/spreadsheets/d/' + SS_SPREADSHEET_ID + '/pub?gid=' + gid + '&single=true&output=csv';
+  const url = 'data/songs-' + year + '.csv';
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const text = await res.text();
     const stats = parseStats(parseCSV(text));
-    try { sessionStorage.setItem(cacheKey, JSON.stringify({ data: stats, time: Date.now() })); } catch(e) {}
     renderStats(stats);
   } catch(e) {
     if (root) root.innerHTML = '<div class="ss-error">資料載入失敗，請稍後再試。</div>';

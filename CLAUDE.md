@@ -66,13 +66,8 @@ SHIUCODA/
 
 ## 🎵 歌曲統計資料來源
 
-- **Google 試算表 ID**：`1hC-VJ2lyGj_uBfgybDi4ycdmQlxera42o1rNtdFXdH0`
-- **各年度 GID**：
-  - 2026：`1765508669`
-  - 2025：`197402931`
-  - 2024：`1363418050`
-  - 2023：`695777376`
-- **CSV 存取格式**：`https://docs.google.com/spreadsheets/d/{ID}/pub?gid={GID}&single=true&output=csv`
+- 靜態檔案：`data/songs-2023.csv` ～ `data/songs-2026.csv`（2026/12/26 匯出的最終版本）
+- 原 Google 試算表已停用，網站不再讀取
 
 ---
 
@@ -96,7 +91,7 @@ SHIUCODA/
 ### music.html
 - 分頁：每頁 6 首，播放器與歌單等高
 - 空欄位補足（`song-row-empty`）維持固定高度
-- 歌曲統計分頁：讀取 Google 試算表 CSV，每頁顯示 10 首，支援年份切換 / 語系篩選 / 搜尋
+- 歌曲統計分頁：讀取 `data/` 內的 CSV，每頁顯示 10 首，支援年份切換 / 語系篩選 / 搜尋
 
 ### gallery.html
 - 分頁：2023 / 2024 / 2025 / 2026 / 其他 / 活動・線下（預設 2023，無「全部」分頁）
