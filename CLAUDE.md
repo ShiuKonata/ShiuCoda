@@ -48,6 +48,7 @@ $contentNorm = $content.Replace("`r`n", "`n")
 ```
 SHIUCODA/
 ├── index.html        關於 Coda（個人資料、三視圖、口頭禪）
+├── farewell.html     送別影片（單一 YouTube 影片與寄語）
 ├── timeline.html     人生足跡
 ├── music.html        歌曲作品（原創曲 / Cover / 翻唱 / 直播生涯歌曲統計）
 ├── videos.html       精選影片
