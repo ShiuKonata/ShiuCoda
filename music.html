@@ -191,6 +191,14 @@
       border: none;
     }
 
+    .player-still {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
     .player-info {
       padding: .9rem 1rem;
     }
@@ -582,6 +590,12 @@ const SONGS = [
   },
   {
     type: 'cover',
+    title: 'imase - NIGHT DANCER',
+    meta: 'Cover・影片已下架',
+    img: 'images/covers/night-dancer.jpg'
+  },
+  {
+    type: 'cover',
     title: 'メガテラ・ゼロ -この夜に乾杯',
     meta: 'Cover',
     vid: 'bzMqxkyO3yA'
@@ -721,9 +735,9 @@ function render() {
       lastType = s.type;
     }
     const b = BADGE[s.type];
-    html += `<div class="song-row" data-vid="${s.vid}" data-title="${s.title}" data-sub="${s.meta}">
+    html += `<div class="song-row" data-vid="${s.vid || ''}" data-img="${s.img || ''}" data-title="${s.title}" data-sub="${s.meta}">
       <span class="song-num">${globalIdx}</span>
-      <img class="song-thumb" src="https://i.ytimg.com/vi/${s.vid}/mqdefault.jpg" alt="" loading="lazy">
+      <img class="song-thumb" src="${s.img || `https://i.ytimg.com/vi/${s.vid}/mqdefault.jpg`}" alt="" loading="lazy">
       <div class="song-info">
         <div class="song-title">${s.title}</div>
         <div class="song-meta">${s.meta}</div>
@@ -743,7 +757,7 @@ function render() {
     row.addEventListener('click', () => {
       list.querySelectorAll('.song-row').forEach(r => r.classList.remove('active'));
       row.classList.add('active');
-      playVideo(row.dataset.vid, row.dataset.title, row.dataset.sub);
+      playVideo(row.dataset.vid, row.dataset.title, row.dataset.sub, row.dataset.img);
     });
   });
 
@@ -782,9 +796,10 @@ function renderPagination(totalPages) {
   });
 }
 
-function playVideo(vid, title, sub) {
-  document.getElementById('player-wrap').innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+function playVideo(vid, title, sub, img) {
+  document.getElementById('player-wrap').innerHTML = img
+    ? `<img class="player-still" src="${img}" alt="">`
+    : `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
   document.getElementById('player-title').textContent = title;
   document.getElementById('player-sub').textContent = sub;
   document.getElementById('player-info').style.display = '';
